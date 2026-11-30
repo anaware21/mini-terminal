@@ -3,7 +3,7 @@ name: Scrape Gas Prices
 on:
   schedule:
     - cron: '0 17 * * *'  # daily at noon EST (UTC-5)
-  workflow_dispatch:       # allows manual trigger
+  workflow_dispatch:   
     inputs:
       target:
         description: 'Which tables to write to'
@@ -19,7 +19,6 @@ jobs:
     env:
       # Manual runs write to the test_ tables unless you pick "prod".
       # The cron is not a workflow_dispatch, so it always gets '' (= prod).
-      # Read by both the scraper and dbt.
       TABLE_PREFIX: ${{ (github.event_name == 'workflow_dispatch' && inputs.target != 'prod') && 'test_' || '' }}
 
     steps:
