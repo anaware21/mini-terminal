@@ -8,3 +8,5 @@ transform/target/
 transform/logs/
 transform/dbt_packages/
 transform/.user.yml
+temp.py
+app/.streamlit/secrets.toml
